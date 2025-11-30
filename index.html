@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="weather-bg" class="weather-bg"></div>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="search-container">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" id="city-search" placeholder="Search city, district, village...">
+                <button id="locate-btn" aria-label="Use current location">
+                    <i class="ph ph-crosshair"></i>
+                </button>
+            </div>
+            <div class="header-actions">
+                <button id="show-favorites-btn" aria-label="Show favorites">
+                    <i class="ph ph-list"></i>
+                </button>
+                <button id="theme-toggle" aria-label="Toggle theme">
+                    <i class="ph ph-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="current-weather">
+                <div class="weather-primary">
+                    <div class="location-header">
+                        <h1 id="city-name">Loading...</h1>
+                        <button id="favorite-btn" aria-label="Add to favorites">
+                            <i class="ph ph-star"></i>
+                        </button>
+                    </div>
+                    <p id="location-details" class="location-subtitle">--</p>
+                    <p id="current-date">--</p>
+
+                    <div class="temp-container">
+                        <span id="current-temp">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <p id="weather-desc">--</p>
+
+                    <div id="alerts-container" class="alerts-container">
+                        <!-- Alerts injected here -->
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <i class="ph ph-wind"></i>
+                        <div>
+                            <p>Wind</p>
+                            <span id="wind-speed">-- km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="ph ph-drop"></i>
+                        <div>
+                            <p>Humidity</p>
+                            <span id="humidity">--%</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="ph ph-eye"></i>
+                        <div>
+                            <p>Visibility</p>
+                            <span id="visibility">-- km</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="ph ph-sun"></i>
+                        <div>
+                            <p>UV Index</p>
+                            <span id="uv-index">--</span>
+                        </div>
+                    </div>
+
+                    <!-- New Advanced Cards -->
+                    <div class="detail-card aqi-card" id="aqi-card">
+                        <i class="ph ph-leaf"></i>
+                        <div>
+                            <p>Air Quality</p>
+                            <div class="aqi-data">
+                                <span id="aqi-value">--</span>
+                                <span id="aqi-status" class="status-badge">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="ph ph-sunrise"></i>
+                        <div>
+                            <p>Sunrise</p>
+                            <span id="sunrise-time">--:--</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="ph ph-sunset"></i>
+                        <div>
+                            <p>Sunset</p>
+                            <span id="sunset-time">--:--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast-section">
+                <h2>Hourly Forecast</h2>
+                <div class="hourly-slider" id="hourly-forecast">
+                    <!-- Hourly items will be injected here -->
+                </div>
+            </section>
+
+            <section class="forecast-section">
+                <h2>7-Day Forecast</h2>
+                <div class="weekly-list" id="weekly-forecast">
+                    <!-- Weekly items will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favorites-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Saved Locations</h2>
+                <button id="close-favorites"><i class="ph ph-x"></i></button>
+            </div>
+            <div id="favorites-list" class="favorites-list">
+                <!-- Favorites items injected here -->
+                <p class="empty-msg">No favorites saved yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
